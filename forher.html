@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Ti 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Patrick Hand',cursive;
+}
+
+body{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+
+background:linear-gradient(180deg,#ffd6ea,#ffeef7);
+
+overflow:hidden;
+
+}
+
+/* Corazones flotando */
+
+body::before{
+
+content:"💗 🌸 💕 🎀 ⭐ 💖 💗 🌷";
+
+position:absolute;
+
+font-size:35px;
+
+left:-10%;
+
+width:120%;
+
+animation:float 25s linear infinite;
+
+opacity:.35;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(100vh);
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+/* Celular */
+
+.phone{
+
+width:340px;
+
+height:650px;
+
+background:white;
+
+border-radius:35px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+/* Bienvenida */
+
+#welcome{
+
+height:100%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+background:#fff0f8;
+
+}
+
+#welcome h1{
+
+font-size:32px;
+
+color:#ff5aa5;
+
+margin-bottom:20px;
+
+}
+
+#welcome p{
+
+color:#777;
+
+margin-bottom:35px;
+
+}
+
+button{
+
+padding:12px 35px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ff7db8;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+background:#ff5aa5;
+
+}
+
+/* Contraseña */
+
+#password{
+
+display:none;
+
+height:100%;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+background:#fff7fb;
+
+}
+
+input{
+
+padding:12px;
+
+width:220px;
+
+border-radius:20px;
+
+border:2px solid pink;
+
+outline:none;
+
+margin:20px;
+
+text-align:center;
+
+font-size:18px;
+
+}
+
+/* Libro */
+
+#book{
+
+display:none;
+
+height:100%;
+
+background:#fffdfd;
+
+padding:20px;
+
+}
+
+/* Página */
+
+.page{
+
+display:none;
+
+height:100%;
+
+animation:fade .5s;
+
+}
+
+.page.active{
+
+display:block;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateX(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+/* Imagen */
+
+.image{
+
+width:150px;
+
+height:150px;
+
+margin:auto;
+
+overflow:hidden;
+
+background:#ffd6ea;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.circle{
+
+border-radius:50%;
+
+}
+
+.circle img{
+
+border-radius:50%;
+
+}
+
+.heart{
+
+clip-path:polygon(50% 100%,0 40%,20% 0,50% 20%,80% 0,100% 40%);
+
+}
+
+.heart img{
+
+clip-path:polygon(50% 100%,0 40%,20% 0,50% 20%,80% 0,100% 40%);
+
+}
+
+.square{
+
+border-radius:20px;
+
+}
+
+.image img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+} 
+/* Texto */
+
+.text{
+
+margin-top:20px;
+
+height:220px;
+
+padding:15px;
+
+border-radius:15px;
+
+background:
+
+repeating-linear-gradient(
+
+white,
+
+white 28px,
+
+#ffd7eb 29px
+
+);
+
+font-size:18px;
+
+color:#555;
+
+line-height:29px;
+
+overflow:auto;
+
+}
+
+/* Navegación */
+
+.nav{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:20px;
+
+}
+
+.nav button{
+
+padding:10px 20px;
+
+}
+
+/* Botones finales */
+
+.answer{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+margin-top:20px;
+
+}
+
+.answer button{
+
+padding:10px 25px;
+
+}
+
+h2,h3{
+
+text-align:center;
+
+color:#ff5aa5;
+
+}
+
+/* Fin del CSS */
+
+</style>
+
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- BIENVENIDA -->
+
+<div id="welcome">
+
+<h1>💗 Para Ti 💗</h1>
+
+<p>Tengo algo que quiero que leas...</p>
+
+<button onclick="showPassword()">Leer 📖</button>
+
+</div>
+
+<!-- CONTRASEÑA -->
+
+<div id="password">
+
+<h2>🔒 Palabra Secreta</h2>
+
+<input id="pass" placeholder="Escribe aquí">
+
+<button onclick="openBook()">Abrir Libro</button>
+
+</div>
+
+<!-- LIBRO -->
+
+<div id="book">
+
+<!-- PAGINA 1 -->
+
+<div class="page active">
+
+<div class="image circle">
+
+<img src="https://i.ibb.co/B2qKK7KT/photo1.jpg">
+
+</div>
+
+<div class="text">
+
+Ola, espero y te guste lo que hice para ti, lo hice con mucho amor la noche pasada y estaba esperando el momentito perfecto para decirtelo jiji, Asi que, creo que este puede ser el momento perfectisimo para ambas. Aunque si lo estas leyendo por la mañana, yo probablemente este en el quinto sueño, pero no me importa, porque me levantare con un mensaje tuyo. uwuwuwuwu 💕
+
+</div>
+
+<div class="nav">
+
+<div></div>
+
+<button onclick="nextPage()">➡</button>
+
+</div>
+
+</div>
+
+<!-- PAGINA 2 -->
+
+<div class="page">
+
+<div class="image heart">
+
+<img src="https://i.ibb.co/ycGzZk6y/1bd4ea82-7489-43b0-afec-cf33610fdd75.jpg">
+
+</div>
+
+<div class="text">
+
+Te quiero mucho, siento que eres muy atenta como para no estar contigo, me gustaria que esto fuera algo mas que simplemente amigas y simplemente quiero estar contigo y hacerte la chica mas feliz del mundo, me gustas mucho y algo que no puedo negar es que me pongo feliz cuando veo un mensaje tuyo, cuando veo que eres atenta o simplemente cuando veo que quieres seguir con la conversacion sin que ninguna de las dos se aburra. Gracias por entenderme y hacerme saber que estaras ahi para mi. Yo la verdad me gustaria tener algo bonito contigo y dudadero asi que cualquier cosa que te incomode, solo dimela por favor, si? ☹te quiero mucho
+
+</div>
+
+<div class="nav">
+
+<button onclick="prevPage()">⬅</button>
+
+<button onclick="nextPage()">➡</button>
+
+</div>
+
+</div>
+
+<!-- PAGINA 3 -->
+
+<div class="page">
+
+<div class="image square">
+
+<img src="https://i.ibb.co/Vpz3wYgX/cae1c81c-e1af-4715-8b7e-22b3899fa9d0.jpg">
+
+</div>
+
+<div class="text">
+
+Algo que me encanta de ti es tu carita, como me hablas y cuando te ries por todo, aunque ya no te soporto y me haces enojar a cada rato 😡 pero eso aun asi no cambia lo que buscamos entre ambas. Entonces... simplemente queria saber y preguntarte solo una cosa...
+
+</div>
+
+<h3>¿Me permites ser tu novia y amarte por el resto de este 2026? 💕</h3>
+
+<div class="answer">
+
+<button onclick="yes()">Sí quiero 💗</button>
+
+<button onclick="no()">No quiero</button>
+
+</div>
+
+<div class="nav">
+
+<button onclick="prevPage()">⬅</button>
+
+<div></div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+function showPassword(){
+
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("password").style.display="flex";
+
+}
+
+function openBook(){
+
+    const password = document.getElementById("pass").value.trim();
+
+    if(password === "uwu"){
+
+        document.getElementById("password").style.display="none";
+        document.getElementById("book").style.display="block";
+
+    }else{
+
+        alert("💔 Contraseña incorrecta.");
+
+    }
+
+}
+
+function showPage(index){
+
+    pages.forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    pages[index].classList.add("active");
+
+}
+
+function nextPage(){
+
+    if(current < pages.length-1){
+
+        current++;
+
+        showPage(current);
+
+    }
+
+}
+
+function prevPage(){
+
+    if(current>0){
+
+        current--;
+
+        showPage(current);
+
+    }
+
+}
+
+function yes(){
+
+    window.open("https://youtu.be/Ho-Eh-91qk8?si=5GII4ggKw8482GgF","_blank");
+
+}
+
+function no(){
+
+    alert("Okei... 🥺💔");
+
+}
+
+</script>
+
+</body>
+</html>
